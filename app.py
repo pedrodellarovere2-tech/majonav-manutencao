@@ -11,8 +11,12 @@ from openpyxl.styles import PatternFill
 
 app = Flask(__name__)
 
-# Caminho persistente no Render
-ARQUIVO = "/mnt/data/solicitacoes_manutencao.xlsx"
+ARQUIVO_DIR = "/mnt/data"
+ARQUIVO = os.path.join(ARQUIVO_DIR, "solicitacoes_manutencao.xlsx")
+
+if not os.path.exists(ARQUIVO_DIR):
+    os.makedirs(ARQUIVO_DIR)
+
 
 # Configurações do e-mail
 SMTP_SERVER = "smtp.majonav.com.br"
